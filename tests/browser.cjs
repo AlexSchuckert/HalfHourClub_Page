@@ -100,6 +100,11 @@ const check = (name, pass, detail = '') => {
   await img.waitFor();
   const loaded = await img.evaluate((el) => el.complete && el.naturalWidth > 0);
   check('The photo shows, from its display copy', loaded && (await img.getAttribute('src')).includes('size=display'), `${await img.evaluate((el) => el.naturalWidth)}px wide`);
+  check('The photo viewer stays hidden until a photo is tapped', await page.locator('dialog.lightbox').isHidden());
+  await img.click();
+  check('Tapping a photo opens it full screen', await page.locator('dialog.lightbox img').waitFor({ state: 'visible', timeout: 10000 }).then(() => true, () => false));
+  await page.keyboard.press('Escape');
+  check('…and closing it hides the viewer again', await page.locator('dialog.lightbox').isHidden());
   const video = page.locator('.contribution__body video');
   check('The video became a player', (await video.count()) === 1);
   const seekable = await video.evaluate(async (v) => { await new Promise((r) => (v.readyState >= 1 ? r() : (v.onloadedmetadata = r))); return v.duration > 0; });

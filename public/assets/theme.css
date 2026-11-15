@@ -578,12 +578,21 @@ a:hover {
   position: fixed;
   inset: 0;
   z-index: 50;
-  display: flex;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
   align-items: center;
   justify-content: center;
   background: rgba(43, 39, 36, 0.92);
   border: none;
   padding: 1.5rem;
+}
+/* Only while open: a display rule on the closed dialog would override the
+ * browser's own hiding and leave its buttons floating over the page. */
+.lightbox[open] {
+  display: flex;
 }
 
 .lightbox img {
