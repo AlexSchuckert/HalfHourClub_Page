@@ -21,6 +21,8 @@ check 'Signed-in upload without CSRF token is refused'   "$(code -b "$J" -F "fil
 check 'A post from another site is refused'              "$(code -b "$J" -H 'Origin: https://evil.example' -X POST -d '' "$B/logout/")" 403
 check 'Sign-in redirects stay on this site'              "$(curl -s -o /dev/null -w '%{redirect_url}' -b "$J" "$B/login/?next=//evil.example/")" "$B/"
 check 'Paths cannot climb out of assets'                 "$(code -b "$J" "$B/assets/../../config.local.php")" 404
+check 'The next batch of clubs needs a sign-in'           "$(code "$B/clubs/?offset=10")" 303
+check 'The next batch of clubs is served as JSON'        "$(curl -s -b "$J" "$B/clubs/?offset=0" | grep -c '^{"html":')" 1
 check 'Unknown media is a 404, not an error'             "$(code -b "$J" "$B/media/0123456789abcdef.jpg")" 404
 H=$(curl -s -D - -o /dev/null -b "$J" "$B/")
 check 'Pages send a Content-Security-Policy'             "$(grep -ci '^content-security-policy:' <<<"$H")" 1

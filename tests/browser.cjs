@@ -41,6 +41,9 @@ const check = (name, pass, detail = '') => {
   await page.waitForSelector('.calendar__grid');
   const dots = await page.locator('.calendar__dot').count();
   check('Home shows the calendar without asking again', dots >= 1, `${dots} dot(s) this month`);
+  const listed = await page.locator('.club-list > li').count();
+  check('Home lists clubs, at most ten to start with', listed >= 1 && listed <= 10, `${listed} listed`);
+  check('The header button is short and there are no counts on the chips', (await page.locator('.masthead__actions a').innerText()).trim() === '＋ New' && (await page.locator('.chip__count').count()) === 0);
   await page.goto(`${BASE}/clubs/2026-10-18-watercolor-after-cousinfest/`);
   check('Other pages need no password either', !page.url().includes('/login/'));
 

@@ -116,6 +116,14 @@ query("UPDATE media SET created_at = UTC_TIMESTAMP() - INTERVAL 2 DAY WHERE name
 purge_orphans();
 check('Unused uploads are tidied after a day, shared files kept', !one('SELECT 1 FROM media WHERE name = ?', [$m2['name']]) && is_file(config('storage') . '/media/' . one('SELECT sha256 FROM media WHERE name = ?', [$m['name']])['sha256']));
 
+echo "\nHOME LIST\n";
+for ($i = 1; $i <= 12; $i++) save_club(null, sample(['title' => "Paged $i", 'date' => sprintf('2020-01-%02d', $i)]));
+$everything = array_column(club_cards(), 'id');
+$paged = [];
+for ($offset = 0; $offset < count($everything) + 10; $offset += 10) $paged = array_merge($paged, array_column(club_cards(null, [], 10, $offset), 'id'));
+check('The first batch is the ten newest clubs', array_column(club_cards(null, [], 10), 'id') === array_slice($everything, 0, 10));
+check('Batches cover every club once, in order', $paged === $everything && count($everything) > 10, count($paged) . ' of ' . count($everything));
+
 echo "\nMARKDOWN\n";
 $html = render_markdown("<script>alert(1)</script>\n\n[x](javascript:alert(2)) ![v](media/abcdef12.mp4) ![p](media/abcdef12.jpg)\n\nline\nbreak");
 check('Raw HTML is escaped, never run', !str_contains($html, '<script') && str_contains($html, '&lt;script&gt;'));

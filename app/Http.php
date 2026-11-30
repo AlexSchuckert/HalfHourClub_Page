@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+const HOME_PAGE_SIZE = 10;
+
 function dispatch(): void {
     $method = $_SERVER['REQUEST_METHOD'];
     $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/');
@@ -27,8 +29,19 @@ function dispatch(): void {
     }
 
     if ($path === '/') {
-        render('home', ['cards' => array_slice(club_cards(), 0, 8), 'clubCount' => (int)one('SELECT COUNT(*) n FROM clubs WHERE deleted_at IS NULL')['n'],
+        $cards = club_cards(null, [], HOME_PAGE_SIZE + 1); // one extra tells us whether there are more
+        render('home', ['cards' => array_slice($cards, 0, HOME_PAGE_SIZE), 'more' => count($cards) > HOME_PAGE_SIZE,
             'categories' => category_index(), 'contributors' => contributor_index(), 'days' => calendar_days(), 'colours' => colours()]);
+        return;
+    }
+    // The next batch of the home page's list, fetched as the reader scrolls.
+    if ($path === '/clubs/') {
+        $offset = max(0, (int)($_GET['offset'] ?? 0));
+        $cards = club_cards(null, [], HOME_PAGE_SIZE + 1, $offset);
+        $colours = colours();
+        ob_start();
+        foreach (array_slice($cards, 0, HOME_PAGE_SIZE) as $card) partial('card', ['card' => $card, 'colours' => $colours]);
+        json_response(['html' => ob_get_clean(), 'next' => count($cards) > HOME_PAGE_SIZE ? $offset + HOME_PAGE_SIZE : null]);
         return;
     }
     if ($path === '/new/') { render('edit', ['pageTitle' => 'New half hour club', 'club' => null, 'choices' => form_choices(), 'hideNew' => true]); return; }

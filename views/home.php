@@ -1,4 +1,4 @@
-<?php $pageScripts = ['/assets/calendar.js'];
+<?php $pageScripts = ['/assets/calendar.js', '/assets/more.js'];
 $latestMonth = $days ? substr(array_key_last($days), 0, 7) : ''; ?>
 <section class="section">
   <div class="panel">
@@ -20,7 +20,7 @@ $latestMonth = $days ? substr(array_key_last($days), 0, 7) : ''; ?>
   <h2 class="section__heading">Categories</h2>
   <ul class="chips">
     <?php foreach ($categories as $c): ?>
-      <li><a class="chip tint-<?= h($c['colour']) ?>" href="<?= h(category_url($c['name'])) ?>"><?= h($c['name']) ?> <span class="chip__count"><?= (int)$c['clubs'] ?></span></a></li>
+      <li><a class="chip tint-<?= h($c['colour']) ?>" href="<?= h(category_url($c['name'])) ?>"><?= h($c['name']) ?></a></li>
     <?php endforeach ?>
   </ul>
 </section>
@@ -31,18 +31,18 @@ $latestMonth = $days ? substr(array_key_last($days), 0, 7) : ''; ?>
   <h2 class="section__heading">Contributors</h2>
   <ul class="chips">
     <?php foreach ($contributors as $c): ?>
-      <li><a class="chip chip--plain" href="<?= h(contributor_url($c['name'])) ?>"><?= h($c['name']) ?> <span class="chip__count"><?= (int)$c['clubs'] ?></span></a></li>
+      <li><a class="chip chip--plain" href="<?= h(contributor_url($c['name'])) ?>"><?= h($c['name']) ?></a></li>
     <?php endforeach ?>
   </ul>
 </section>
 <?php endif ?>
 
 <section class="section">
-  <h2 class="section__heading">Recent</h2>
+  <h2 class="section__heading">All half hour clubs</h2>
   <?php if ($cards): ?>
-    <ul class="club-list"><?php foreach ($cards as $card) partial('card', ['card' => $card, 'colours' => $colours]) ?></ul>
-    <p class="section__more"><?= $clubCount ?> half hour club<?= $clubCount === 1 ? '' : 's' ?> so far</p>
+    <ul class="club-list" data-club-list<?= $more ? ' data-next="' . HOME_PAGE_SIZE . '"' : '' ?>><?php foreach ($cards as $card) partial('card', ['card' => $card, 'colours' => $colours]) ?></ul>
+    <?php if ($more): ?><p class="section__more" data-club-more><a href="#" data-club-more-link>Show more</a></p><?php endif ?>
   <?php else: ?>
-    <p class="empty-note">No half hour clubs yet. Tap <a href="/new/">＋ New half hour club</a> to add the first one.</p>
+    <p class="empty-note">No half hour clubs yet. Tap <a href="/new/">＋ New</a> to add the first one.</p>
   <?php endif ?>
 </section>

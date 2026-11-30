@@ -16,9 +16,10 @@ function people_label(array $names): string {
 }
 
 /** Every live club, newest first, each with its contributions' people and categories (no bodies). */
-function club_cards(?string $where = null, array $params = []): array {
+function club_cards(?string $where = null, array $params = [], ?int $limit = null, int $offset = 0): array {
     $clubs = rows('SELECT id, slug, title, location, date, start_time, end_time, prompt FROM clubs WHERE deleted_at IS NULL'
-        . ($where ? " AND $where" : '') . ' ORDER BY date DESC, title', $params);
+        . ($where ? " AND $where" : '') . ' ORDER BY date DESC, start_time DESC, title, id'
+        . ($limit !== null ? ' LIMIT ' . max(0, $limit) . ' OFFSET ' . max(0, $offset) : ''), $params);
     if (!$clubs) return [];
     $byId = [];
     foreach ($clubs as $c) { $c['contributions'] = []; $byId[$c['id']] = $c; }

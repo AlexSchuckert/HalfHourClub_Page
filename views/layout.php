@@ -23,7 +23,7 @@ $signedIn = false; try { $signedIn = signed_in(); } catch (Throwable) {}
       <?php if ($signedIn): ?>
       <nav class="masthead__actions">
         <?php if (!empty($editUrl)): ?><a class="button" href="<?= h($editUrl) ?>">Edit</a><?php endif ?>
-        <?php if (empty($hideNew)): ?><a class="button button--primary" href="/new/">＋ New half hour club</a><?php endif ?>
+        <?php if (empty($hideNew)): ?><a class="button button--primary" href="/new/" aria-label="New half hour club">＋ New</a><?php endif ?>
       </nav>
       <?php endif ?>
     </header>
@@ -33,7 +33,6 @@ $signedIn = false; try { $signedIn = signed_in(); } catch (Throwable) {}
 
     <?php if (empty($bare) && $signedIn): ?>
     <footer class="footer">
-      <span><a href="/">Calendar</a></span>
       <form method="post" action="/logout/" class="footer__signout">
         <input type="hidden" name="csrf" value="<?= h(csrf()) ?>" />
         <button type="submit">Sign out on this device</button>
