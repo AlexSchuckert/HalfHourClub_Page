@@ -9,6 +9,9 @@ $signedIn = false; try { $signedIn = signed_in(); } catch (Throwable) {}
   <title><?= isset($pageTitle) && $pageTitle !== 'Half Hour Clubs' ? h($pageTitle) . ' — ' : '' ?>Half Hour Clubs</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#fcf9f4" />
+  <link rel="apple-touch-icon" href="<?= asset('/assets/icons/apple-touch-icon.png') ?>" />
+  <link rel="icon" type="image/png" sizes="32x32" href="<?= asset('/assets/icons/favicon-32.png') ?>" />
+  <meta name="apple-mobile-web-app-title" content="Half Hour Clubs" />
   <link rel="preload" href="/assets/fonts/eb-garamond-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/fraunces-700.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="<?= asset('/assets/theme.css') ?>" />

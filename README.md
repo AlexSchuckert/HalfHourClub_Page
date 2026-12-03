@@ -47,6 +47,15 @@ php bin/console.php import ../HalfHourClub_Content    # optional: the old archiv
 php -d upload_max_filesize=60M -d post_max_size=64M -S 127.0.0.1:8000 -t public public/router.php
 ```
 
+## Home-screen icon
+
+The icon an iPhone shows after *Share → Add to Home Screen* is
+`public/assets/icons/apple-touch-icon.png`: a square PNG, 180×180, with no
+transparency (iOS rounds the corners itself). `favicon-32.png` beside it is the
+small one for browser tabs. Replace the files, commit and deploy. A phone
+that already has the site on its home screen keeps the old icon until the
+shortcut is removed and added again.
+
 ## Tests
 
 ```sh
